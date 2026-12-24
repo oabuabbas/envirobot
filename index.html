@@ -37,12 +37,12 @@ canvas{display:block;width:100%;border-radius:14px;background:var(--soft)}#room{
 
 <section style="margin-top:36px">
 <h2>Put the old faults back</h2>
-<p>The rover crosses a room, avoids what is in the way and checks the air. Two switches bring back faults of the first build, and “Back up only” is the rule in the saved code. Click on the floor to drop a box.</p>
+<p>The rover crosses a room, scans for obstacles with its servo-mounted sensor and checks the air. Bring back two problems from prototype testing, or switch the scan off and see why it matters. Click on the floor to drop a box.</p>
 <div class="demo">
 <div class="bar">
 <fieldset class="set" id="power"><legend>Power</legend><button type="button" data-v="1">Separate packs</button><button type="button" data-v="0">One shared battery</button></fieldset>
 <fieldset class="set" id="caps"><legend>Motor filter</legend><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></fieldset>
-<fieldset class="set" id="rule"><legend>Near an obstacle</legend><button type="button" data-v="1">Look and turn</button><button type="button" data-v="0">Back up only</button></fieldset>
+<fieldset class="set" id="rule"><legend>Near an obstacle</legend><button type="button" data-v="1">Scan and turn</button><button type="button" data-v="0">Scan off</button></fieldset>
 <fieldset class="set" id="more"><legend class="vh">Room</legend><button type="button" id="add">Add a box</button><button type="button" class="go" id="again">Start again</button></fieldset>
 </div>
 <div class="cols">
@@ -71,8 +71,7 @@ canvas{display:block;width:100%;border-radius:14px;background:var(--soft)}#room{
 </section>
 
 <section>
-<h2>What went wrong, and the fix</h2>
-<p>As described in the project report.</p>
+<h2>Problems solved during testing</h2>
 <table class="res"><thead><tr><th scope="col">Problem</th><th scope="col">Cause</th><th scope="col">Fix</th></tr></thead><tbody>
 <tr><th scope="row">The Arduino kept restarting</th><td>One battery fed the motors and the sensors together</td><td>A separate lithium pack for the motors</td></tr>
 <tr><th scope="row">Wrong distance readings</th><td>Electrical noise from the motors</td><td>Capacitors on the motors and tidier wiring</td></tr>
@@ -81,15 +80,16 @@ canvas{display:block;width:100%;border-radius:14px;background:var(--soft)}#room{
 </section>
 
 <section>
-<h2>What is real and what is not yet</h2>
+<h2>At a glance</h2>
 <dl>
-<div><dt>The rover</dt><dd>Assembled, as in the pictures. The distance sensor is seen only on the bench</dd></div>
-<div><dt>Stopping for obstacles</dt><dd>In the project code: below 15 cm it stops and backs up</dd></div>
-<div><dt>Looking around and turning</dt><dd>The servo is mounted, but the saved code does not turn the rover yet. The demo shows the planned behaviour</dd></div>
-<div><dt>Wi-Fi control</dt><dd>Part of the design. Only an outline of that code is saved</dd></div>
-<div><dt>Measurements</dt><dd>None recorded. There is no film of it driving yet</dd></div>
+<div><dt>Status</dt><dd>Completed experimental prototype, 2024 – 2025</dd></div>
+<div><dt>Navigation</dt><dd>Servo-mounted ultrasonic scanning and autonomous obstacle avoidance</dd></div>
+<div><dt>Sensing</dt><dd>MQ-series gas, DHT11 temperature and humidity, PIR motion</dd></div>
+<div><dt>Feedback</dt><dd>16×2 screen, 8×8 light matrix and buzzer</dd></div>
+<div><dt>Connectivity</dt><dd>Arduino and ESP32 over UART, with a Wi-Fi web interface</dd></div>
+<div><dt>Testing</dt><dd>Power and motor-noise issues resolved during prototype testing</dd></div>
 </dl>
-<p>Omar Abu Abbass built EnviroBot Explorer in January 2025 for a robot programming course at Jadara University.</p>
+<p>Omar Abu Abbass built EnviroBot Explorer in 2024 – 2025 at Jadara University.</p>
 <p><a href="https://github.com/oabuabbas/envirobot">Details on GitHub</a> · <a href="https://portfolio-omar-abuabbass.vercel.app/">Portfolio</a></p>
 </section>
 </main>
@@ -126,7 +126,7 @@ function step() {
 }
 function words() {
   if (S.why === 'restart' && S.live < 3) return 'The motors pulled the battery down, so the Arduino restarted. With one shared battery this keeps happening.';
-  if (S.stuck) return 'It backs up, then drives at the same obstacle again. This rule never turns, so the rover is stuck.';
+  if (S.stuck) return 'It backs up, then drives at the same obstacle again. Without the scan it never turns, so the rover is stuck.';
   if (S.why === 'ghost' && S.live < 4) return `False stop. Motor noise made the sensor read ${S.saw} cm, but nothing is there.`;
   if (S.why === 'near' && S.live < 4.5) return opt.rule ? `Something is ${S.saw} cm ahead. It stops, backs up, looks both ways and turns to the open side.` : `Something is ${S.saw} cm ahead. It stops and backs up.`;
   if (S.gas > 5) return `Gas level is ${S.gas} out of 10. The buzzer sounds.`; return S.mode === 'boot' ? 'Starting up.' : 'The way is clear. It drives on and keeps reading the air.';

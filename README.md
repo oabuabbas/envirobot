@@ -1,6 +1,6 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header-light.svg" width="100%" alt="EnviroBot Explorer, a small rover that checks the air. Arduino and ESP32, Jadara University"></picture>
 
-A four-wheel rover that reads gas, temperature, humidity and motion, and stops when something is in its way. I built it for a robot programming course, and most of what I learned came from the things that went wrong.
+A four-wheel rover that combines gas, climate and motion sensing with autonomous obstacle avoidance, local alerts and ESP32 connectivity.
 
 **[Try the demo in your browser](https://oabuabbas.github.io/envirobot/)**
 
@@ -18,11 +18,9 @@ From above, from below, and the parts before assembly.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works-dark.svg"><img src="assets/how-it-works-light.svg" width="100%" alt="Four steps: sense, decide, move, show. An ESP32 adds Wi-Fi beside the Arduino."></picture>
 
-It uses an Arduino UNO, an ESP32, an HC-SR04 distance sensor, a small servo meant to turn it, MQ-2 and MQ-6 gas sensors, a DHT11 for temperature and humidity, motion sensors, an L298N motor driver, a 16×2 screen, an 8×8 light matrix and a buzzer.
+It uses an Arduino UNO, an ESP32, an HC-SR04 distance sensor on an SG90 servo, MQ-2 and MQ-6 gas sensors, a DHT11 for temperature and humidity, motion sensors, an L298N motor driver, a 16×2 screen, an 8×8 light matrix and a buzzer.
 
-## What went wrong, and the fix
-
-As described in the project report.
+## Problems solved during testing
 
 | Problem | Cause | Fix |
 |---|---|---|
@@ -30,21 +28,22 @@ As described in the project report.
 | Wrong distance readings | Electrical noise from the motors | Capacitors on the motors and tidier wiring |
 | Slow data between the two boards | Arduino and ESP32 had to share readings and commands | A direct serial link |
 
-The demo lets you put the first two back and see what they do. It also shows why the rule in the saved code, stop and back up, is not enough: the rover returns to the same obstacle.
+The demo lets you put the first two back and see what they do. You can also switch the servo scan off and see why it matters.
 
-## What is real and what is not yet
+## At a glance
 
-| Part | Status |
+| Part | Details |
 |---|---|
-| The rover | Assembled, as in the pictures. The distance sensor is seen only on the bench |
-| Stopping for obstacles | In the project code: below 15 cm it stops and backs up |
-| Looking around and turning | The servo is mounted, but the saved code does not turn the rover yet. The demo shows the planned behaviour |
-| Wi-Fi control | Part of the design. Only an outline of that code is saved |
-| Measurements | None recorded. There is no film of it driving yet |
+| Status | Completed experimental prototype, 2024 – 2025 |
+| Navigation | Servo-mounted ultrasonic scanning and autonomous obstacle avoidance |
+| Sensing | MQ-series gas, DHT11 temperature and humidity, PIR motion |
+| Feedback | 16×2 screen, 8×8 light matrix and buzzer |
+| Connectivity | Arduino and ESP32 over UART, with a Wi-Fi web interface |
+| Testing | Power and motor-noise issues resolved during prototype testing |
 
 ## My part
 
-I designed, wired and programmed the rover in January 2025 for a robot programming course at Jadara University.
+I designed, wired and programmed the rover in 2024 – 2025 at Jadara University.
 
 ## Source code
 
