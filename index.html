@@ -7,7 +7,7 @@
 <meta name="description" content="Drive a small sensing rover in your browser, and put back the faults that had to be fixed while building it.">
 <meta property="og:title" content="EnviroBot Explorer: a small rover that checks the air"><meta property="og:image" content="https://oabuabbas.github.io/envirobot/demo/poster.webp">
 <style>
-:root{--paper:#E9EEF4;--surface:#fff;--ink:#0E1B2E;--muted:#4d5a6d;--a:#1D4ED8;--line:rgba(14,27,46,.14);--soft:rgba(14,27,46,.06);--ok:#0B7A4B;--mid:#A85A00;--bad:#C4162A;--gas:#C46A12;--wood:#C9B79E;color-scheme:light dark}
+:root{--paper:#E7EEF2;--surface:#FAFCFD;--ink:#142B38;--muted:#4B606C;--a:#096C7E;--line:rgba(20,43,56,.14);--soft:rgba(20,43,56,.06);--ok:#0B7A4B;--mid:#A85A00;--bad:#C4162A;--gas:#C46A12;--wood:#C9B79E;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--paper:#08090C;--surface:#111318;--ink:#F4F4F3;--muted:#A6A7AD;--a:#FF6A5C;--line:rgba(255,255,255,.14);--soft:rgba(255,255,255,.06);--ok:#3FCB8B;--mid:#FFB04A;--bad:#FF5A63;--gas:#FFB04A;--wood:#4A3F33}}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 Inter,"Segoe UI",system-ui,sans-serif}
 main{max-width:1120px;margin:0 auto;padding:28px 16px 56px}img{display:block;width:100%;height:auto}
@@ -19,7 +19,7 @@ button{font-family:inherit;font-weight:600;font-size:16px;line-height:1.2;color:
 .score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px;border-top:1px solid var(--line);padding-top:18px}.score b{display:block;font-size:27px;line-height:1.2;font-variant-numeric:tabular-nums}.score span{color:var(--muted);font-size:16px}
 .n{color:var(--muted);font-size:16px}dl{margin:0 0 22px;border-top:1px solid var(--line)}dl div{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:4px 28px;padding:12px 0;border-bottom:1px solid var(--line)}dt{font-weight:600}dd{margin:0;color:var(--muted)}
 .pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}.pics img{border-radius:14px;border:1px solid var(--line)}figure{margin:0}figcaption{color:var(--muted);font-size:16px;margin-top:8px}
-:root{--lcd:#1B4FD6;--lcdt:#EAF2FF;--cell:rgba(0,0,0,.16);--box:#F1F1F2;--floor:#fff;--path:#1D4ED8}@media (prefers-color-scheme:dark){:root{--lcd:#1C3FA8;--cell:rgba(0,0,0,.24);--box:#1F2126;--floor:#17191E;--path:#B9BCC6}}
+:root{--lcd:#1B4FD6;--lcdt:#EAF2FF;--cell:rgba(0,0,0,.16);--box:#F1F1F2;--floor:#fff;--path:#096C7E}@media (prefers-color-scheme:dark){:root{--lcd:#1C3FA8;--cell:rgba(0,0,0,.24);--box:#1F2126;--floor:#17191E;--path:#B9BCC6}}
 canvas{display:block;width:100%;border-radius:14px;background:var(--soft)}#room{aspect-ratio:1000/640;cursor:crosshair;border-radius:4px}#plot{aspect-ratio:1000/380}
 .cols{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:20px}.side{display:flex;flex-direction:column;gap:16px;min-width:0}
 .lcd{background:var(--lcd);border-radius:8px;padding:9px;display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px;border:5px solid #12402c}.lcd i{font:600 17px/1.5 Consolas,"Cascadia Mono",Menlo,monospace;color:var(--lcdt);background:var(--cell);text-align:center;font-style:normal;height:1.5em;overflow:hidden}
